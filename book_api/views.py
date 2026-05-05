@@ -1,7 +1,6 @@
-from datetime import datetime
-
 from django.http import HttpRequest, HttpResponse, JsonResponse
 
+from book import services
 from book.models import BOOKS
 
 
@@ -12,7 +11,7 @@ def get_book_list(request: HttpRequest) -> HttpResponse:
 
 
 def get_json_datetime_now(request: HttpRequest) -> HttpResponse:
-    now = datetime.now()
+    now = services.get_datetime_now()
     data = {
         "now": str(now),
         "now_iso_format": now.isoformat()
