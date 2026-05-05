@@ -18,11 +18,12 @@ from django.contrib import admin
 from django.urls import path
 
 from book import views
+from book_api import views as api_views
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("api/datetime/now/", views.get_json_datetime_now),
+    path("api/datetime/now/", api_views.get_json_datetime_now),
     path("datetime/now/", views.get_now_datetime),
-    path("api/books/", views.get_book_list),
+    path("api/books/", api_views.get_book_list),
 ]
