@@ -22,5 +22,6 @@ from book import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("datetime/now/", views.get_now_datetime)
+    path("datetime/now/", views.get_now_datetime),
+    path("books/", views.get_book_list),
 ]

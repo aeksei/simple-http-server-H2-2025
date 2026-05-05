@@ -1,3 +1,10 @@
-from django.db import models
-
-# Create your models here.
+BOOKS = [
+    {
+        "id": 1,
+        "title": "Азбука",
+    },
+    {
+        "id": 2,
+        "title": "Букварь",
+    }
+]
