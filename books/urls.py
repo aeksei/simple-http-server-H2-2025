@@ -22,6 +22,7 @@ from book import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("api/datetime/now/", views.get_json_datetime_now),
     path("datetime/now/", views.get_now_datetime),
-    path("books/", views.get_book_list),
+    path("api/books/", views.get_book_list),
 ]
