@@ -2,7 +2,7 @@ from django.http import HttpRequest, HttpResponse, JsonResponse, Http404
 
 
 from book import services
-from book.models import BOOKS
+from book.models import BOOKS, CATEGORIES
 
 
 def get_book_list(request: HttpRequest) -> HttpResponse:
@@ -16,6 +16,21 @@ def get_book_detail(request: HttpRequest, book_id: int) -> HttpResponse:
     for book in BOOKS:
         if book["id"] == book_id:
             return JsonResponse(book, json_dumps_params={"ensure_ascii": False})
+
+    raise Http404
+
+
+def get_category_books(request: HttpRequest, category_slug: str) -> HttpResponse:
+    """Получение всех указанной категории.
+
+    1. Запрашиваемая категория может быть / может не быть
+    2. А какие книги лежат в этой категории.
+    3. Отдать HttpResponse
+    """
+    for category in CATEGORIES:
+        if category["slug"] == category_slug:
+            books = [book for book in BOOKS if book["category"] == category_slug]
+            return JsonResponse(books, safe=False, json_dumps_params={"ensure_ascii": False})
 
     raise Http404
 
