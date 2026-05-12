@@ -27,12 +27,12 @@ def get_category_books(request: HttpRequest, category_slug: str) -> HttpResponse
     2. А какие книги лежат в этой категории.
     3. Отдать HttpResponse
     """
-    for category in CATEGORIES:
-        if category["slug"] == category_slug:
-            books = [book for book in BOOKS if book["category"] == category_slug]
-            return JsonResponse(books, safe=False, json_dumps_params={"ensure_ascii": False})
+    category = services.get_category_or_none_by_slug(CATEGORIES, category_slug)
+    if not category:
+        raise Http404
 
-    raise Http404
+    books = [book for book in BOOKS if book["category"] == category_slug]
+    return JsonResponse(books, safe=False, json_dumps_params={"ensure_ascii": False})
 
 
 def get_json_datetime_now(request: HttpRequest) -> HttpResponse:
