@@ -1,4 +1,5 @@
-from django.http import HttpRequest, HttpResponse, JsonResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse, Http404
+
 
 from book import services
 from book.models import BOOKS
@@ -8,6 +9,15 @@ def get_book_list(request: HttpRequest) -> HttpResponse:
     """Получить список книг."""
     books_list = BOOKS
     return JsonResponse(books_list, safe=False, json_dumps_params={"ensure_ascii": False})
+
+
+def get_book_detail(request: HttpRequest, book_id: int) -> HttpResponse:
+    """Получить книгу по ID."""
+    for book in BOOKS:
+        if book["id"] == book_id:
+            return JsonResponse(book, json_dumps_params={"ensure_ascii": False})
+
+    raise Http404
 
 
 def get_json_datetime_now(request: HttpRequest) -> HttpResponse:
